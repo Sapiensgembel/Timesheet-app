@@ -1,4 +1,5 @@
 /// Format tampilan ekspor, dibaca dari contoh emas (docs/spike-format-balang.md).
+library;
 
 const namaBulanIndonesia = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
