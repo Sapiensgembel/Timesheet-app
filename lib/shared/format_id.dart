@@ -1,5 +1,6 @@
 /// Format tanggal, jam, durasi Bahasa Indonesia untuk tampilan app.
 /// shortcut: tanpa paket intl, cukup untuk kebutuhan v1; naikkan bila format makin rumit.
+library;
 
 const _namaBulan = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',

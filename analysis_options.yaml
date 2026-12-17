@@ -10,6 +10,10 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  errors:
+    # Flutter 3.50 mendepresiasi material.dart ke material_ui; app tetap pakai
+    # material.dart yang masih didukung. shortcut: migrasi UI ke material_ui menyusul.
+    deprecated_member_use: ignore
   exclude:
     - build/**
     - android/**
