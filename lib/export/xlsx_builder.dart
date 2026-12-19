@@ -3,14 +3,33 @@ import 'package:excel/excel.dart' as xl;
 import 'export_models.dart';
 import 'format_ekspor.dart';
 
-/// XLSX satu bulan meniru tata letak contoh emas (docs/spike-format-balang.md).
-/// shortcut: spike belum menyalin font/border/number-format; dilengkapi di Task 12.
+/// XLSX meniru tata letak contoh emas (docs/spike-format-balang.md).
+/// shortcut: font/border/number-format contoh emas menyusul di hardening Task 18.
 List<int> buatXlsxBulan(BulanEkspor bulan) {
   final x = xl.Excel.createExcel();
-  final nama = '${namaBulan(bulan.bulan)} ${bulan.tahun}';
   final lama = x.getDefaultSheet()!;
+  final nama = '${namaBulan(bulan.bulan)} ${bulan.tahun}';
   x.rename(lama, nama);
-  final s = x[nama];
+  _isiSheet(x[nama], bulan);
+  final bytes = x.save();
+  return bytes!;
+}
+
+/// Semua bulan: satu workbook, satu sheet per bulan kronologis (PRD 10.3).
+List<int> buatXlsxSemuaBulan(List<BulanEkspor> bulanan) {
+  final x = xl.Excel.createExcel();
+  final lama = x.getDefaultSheet()!;
+  for (var i = 0; i < bulanan.length; i++) {
+    final nama = '${namaBulan(bulanan[i].bulan)} ${bulanan[i].tahun}';
+    if (i == 0) x.rename(lama, nama);
+    // operator [] otomatis membuat sheet kosong bila belum ada.
+    _isiSheet(x[nama], bulanan[i]);
+  }
+  final bytes = x.save();
+  return bytes!;
+}
+
+void _isiSheet(xl.Sheet s, BulanEkspor bulan) {
 
   xl.CellValue t(String v) => xl.TextCellValue(v);
   xl.CellValue n(num v) =>
@@ -114,7 +133,4 @@ List<int> buatXlsxBulan(BulanEkspor bulan) {
       xl.CellIndex.indexByColumnRow(columnIndex: m[2], rowIndex: m[0]),
     );
   }
-
-  final bytes = x.save();
-  return bytes!;
 }

@@ -7,6 +7,20 @@ import 'format_ekspor.dart';
 /// PDF A4 portrait, satu bulan per dokumen, mengikuti struktur contoh emas.
 Future<List<int>> buatPdfBulan(BulanEkspor bulan) async {
   final doc = pw.Document();
+  doc.addPage(bulanPage(bulan));
+  return doc.save();
+}
+
+/// Semua bulan: satu dokumen, satu bulan mulai halaman baru (PRD 10.4).
+Future<List<int>> buatPdfSemuaBulan(List<BulanEkspor> bulanan) async {
+  final doc = pw.Document();
+  for (final b in bulanan) {
+    doc.addPage(bulanPage(b));
+  }
+  return doc.save();
+}
+
+pw.MultiPage bulanPage(BulanEkspor bulan) {
   final periode = 'PERIODE: ${namaBulan(bulan.bulan).toUpperCase()} ${bulan.tahun}';
   final tanda = 'Bantaeng, ${bulan.tanggalTandaTangan.day} '
       '${namaBulan(bulan.tanggalTandaTangan.month)} ${bulan.tanggalTandaTangan.year}';
@@ -49,8 +63,7 @@ Future<List<int>> buatPdfBulan(BulanEkspor bulan) async {
         ],
       );
 
-  doc.addPage(
-    pw.MultiPage(
+  return pw.MultiPage(
       pageFormat: PdfPageFormat.a4,
       margin: const pw.EdgeInsets.fromLTRB(50, 33, 18, 33),
       build: (c) => [
@@ -132,7 +145,6 @@ Future<List<int>> buatPdfBulan(BulanEkspor bulan) async {
           pw.Expanded(child: teks('( ${bulan.namaPimpinan} )', size: 11, bold: true)),
         ]),
       ],
-    ),
   );
-  return doc.save();
 }
+
