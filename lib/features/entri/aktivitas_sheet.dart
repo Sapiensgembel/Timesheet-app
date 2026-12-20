@@ -265,6 +265,7 @@ class _LembarAktivitasState extends ConsumerState<_LembarAktivitas> {
     switch (r) {
       case Ok<Entri>():
       case Ok<void>():
+        ref.read(versiDataProvider.notifier).state++;
         Navigator.pop(context);
         toastOk(context, s.entri == null ? 'Aktivitas ditambahkan' : 'Aktivitas diperbarui');
       case Err(:final galat):
@@ -284,6 +285,7 @@ class _LembarAktivitasState extends ConsumerState<_LembarAktivitas> {
     if (!context.mounted) return;
     switch (r) {
       case Ok<void>():
+        ref.read(versiDataProvider.notifier).state++;
         Navigator.pop(context);
         toastOk(context, 'Aktivitas dihapus');
       case Err(:final galat):

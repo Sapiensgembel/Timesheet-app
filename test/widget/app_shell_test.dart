@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:timesheet_balang/app/app.dart';
 import 'package:timesheet_balang/app/providers.dart';
 import 'package:timesheet_balang/domain/models.dart';
+import 'package:timesheet_balang/services/timesheet_service.dart';
 
 void main() {
   Future<void> pump(WidgetTester tester) async {
@@ -11,11 +12,14 @@ void main() {
       ProviderScope(
         overrides: [
           bulanTerpilihProvider.overrideWith((ref) => const MonthKey(2026, 12)),
+          // Beranda membaca ringkasan; versi uji tanpa database.
+          ringkasanBulanProvider.overrideWith(
+              (ref, kunci) async => BulanRingkasan(null, const <Entri>[], RekapBulan.kosong)),
         ],
         child: const TimesheetApp(),
       ),
     );
-    await tester.pump();
+    await tester.pumpAndSettle();
   }
 
   testWidgets('tiga tab tampil, tanpa lonceng, bulan sama di semua tab', (tester) async {

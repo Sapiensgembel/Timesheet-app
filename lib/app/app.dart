@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/beranda/beranda_page.dart';
+import '../features/entri/pilihan_tambah_sheet.dart';
 import '../features/kalender/kalender_page.dart';
 import '../features/profil/profil_page.dart';
+import 'providers.dart';
 import 'theme.dart';
 
 /// Kerangka app: tiga tab, navigasi bawah pill glass, pemilih bulan bersama.
@@ -48,7 +50,7 @@ class _HalamanUtamaState extends ConsumerState<_HalamanUtama> {
       bottomNavigationBar: NavigasiBawah(
         indeks: _indeks,
         onPilih: (i) => setState(() => _indeks = i),
-        onTambah: () {},
+        onTambah: () => tampilkanPilihanTambah(context, bulan: ref.read(bulanTerpilihProvider)),
       ),
     );
   }

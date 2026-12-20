@@ -7,6 +7,7 @@ import 'dart:io';
 
 import '../data/database.dart';
 import '../domain/models.dart';
+import '../services/export_service.dart';
 import '../services/timesheet_service.dart';
 
 /// Bulan terpilih, sama untuk ketiga tab. Bawaan bulan berjalan menurut tanggal HP.
@@ -44,4 +45,18 @@ final shareFilesProvider =
     // ignore: unused_local_variable
     final _ = hasil;
   };
+});
+
+/// Penanda data berubah; Beranda memakainya untuk membaca ulang ringkasan.
+final versiDataProvider = StateProvider<int>((ref) => 0);
+
+/// Ringkasan bulan terpilih: bulan, entri, rekap (dibaca ulang saat data berubah).
+final ringkasanBulanProvider = FutureProvider.family<BulanRingkasan, MonthKey>((ref, kunci) {
+  ref.watch(versiDataProvider);
+  return ref.watch(timesheetServiceProvider).ambilRingkasanBulan(kunci);
+});
+
+/// Layanan ekspor: berkas PDF/XLSX dari data beku (bisa diganti versi uji).
+final exportServiceProvider = Provider<ExportService>((ref) {
+  return ExportService(ref.watch(timesheetServiceProvider));
 });

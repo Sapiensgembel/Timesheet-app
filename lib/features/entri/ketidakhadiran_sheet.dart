@@ -259,6 +259,7 @@ class _LembarKetidakhadiranState extends ConsumerState<_LembarKetidakhadiran> {
     switch (r) {
       case Ok<List<Entri>>():
       case Ok<void>():
+        ref.read(versiDataProvider.notifier).state++;
         Navigator.pop(context);
         toastOk(context, s.entri == null
             ? '${_label(s.jenis)} ditambahkan'
