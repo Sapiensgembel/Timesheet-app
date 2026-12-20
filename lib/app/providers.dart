@@ -1,6 +1,9 @@
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:flutter_riverpod/legacy.dart';
+
+import 'dart:io';
 
 import '../data/database.dart';
 import '../domain/models.dart';
@@ -28,3 +31,17 @@ final timesheetServiceProvider = Provider<TimesheetService>((ref) {
 enum FilterEntri { semua, kantor, lapangan, ketidakhadiran }
 
 final filterProvider = StateProvider<FilterEntri>((ref) => FilterEntri.semua);
+/// Pembuka menu bagikan Android; bisa diganti versi uji lewat override.
+/// Hasil bagikan tidak pernah mengubah status sendiri (PRD backend 10.7).
+final shareFilesProvider =
+    Provider<Future<void> Function(List<File> berkas, String teks)>((ref) {
+  return (berkas, teks) async {
+    final hasil = await SharePlus.instance.share(ShareParams(
+      files: [for (final b in berkas) XFile(b.path)],
+      text: teks.isEmpty ? null : teks,
+    ));
+    // Hasil dibuang: menu bagikan bukan bukti terkirim.
+    // ignore: unused_local_variable
+    final _ = hasil;
+  };
+});

@@ -47,6 +47,12 @@ class GalatDomain implements Exception {
 /// Result terstruktur layanan.
 sealed class Result<T> {
   const Result();
+
+  /// Galat bila Err, null bila Ok. Extension agar nggak perlu narrowing generik.
+  GalatDomain? get galat => this is Err ? (this as Err<T>).galat : null;
+
+  /// Nilai bila Ok.
+  T? get nilai => this is Ok<T> ? (this as Ok<T>).nilai : null;
 }
 
 class Ok<T> extends Result<T> {
